@@ -7,6 +7,7 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.Entities.Cards;
 
 namespace SpaceTimeWitch.Powers;
 
@@ -23,7 +24,7 @@ public class STWStrengthless : ModPowerTemplate
 
     // 每层减少 1 点攻击伤害
     public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer != Owner) return 0m;
         if (!props.IsPoweredAttack()) return 0m;

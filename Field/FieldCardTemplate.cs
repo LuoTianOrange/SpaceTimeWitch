@@ -17,7 +17,11 @@ public abstract class FieldCardTemplate : SpaceTimeWitchCards
     /// </summary>
     public override CardType Type => CardType.None;
 
-    protected override PileType GetResultPileTypeForCardPlay() => PileType.None;
+    protected override CardLocation GetResultLocationForCardPlay()
+    {
+        var location = base.GetResultLocationForCardPlay();
+        return new(location.player, PileType.None, location.position);
+    }
 
     // ── 子类必须覆写 ──
 

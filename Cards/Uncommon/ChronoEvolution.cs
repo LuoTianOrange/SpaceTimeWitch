@@ -39,7 +39,7 @@ public class ChronoEvolution : SpaceTimeWitchCards
         if (owner?.Creature == null) return;
 
         var amount = DynamicVars["STWEvolution"].IntValue;
-        await PowerCmd.Apply<STWEvolution>(choiceContext, owner.Creature, amount, owner.Creature, this);
+        await PowerCmd.Apply<STWEvolution>(choiceContext, owner.Creature, amount, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

@@ -37,7 +37,7 @@ public class SLSocialDistancing : SpaceTimeWitchCards, IAbnormalityCard
 
     protected override IEnumerable<DynamicVar> CanonicalVars => [];
 
-    protected override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
 
     public SLSocialDistancing()
         : base(

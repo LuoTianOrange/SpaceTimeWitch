@@ -50,7 +50,8 @@ public class ChronoOverflow : SpaceTimeWitchCards
             hA,
             DamageProps.cardHpLoss,
             owner.Creature,
-            this);
+            this,
+            play);
         
         var CMA = DynamicVars["ChronoMark"].IntValue;
         

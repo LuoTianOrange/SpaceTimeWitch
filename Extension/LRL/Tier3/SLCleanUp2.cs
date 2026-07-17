@@ -49,14 +49,14 @@ public class SLCleanUp2 : SpaceTimeWitchCards
         if (owner?.Creature == null || target == null) return;
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(target)
             .Execute(choiceContext);
 
         await PowerCmd.Apply<STWBleed>(
             choiceContext, target,
             DynamicVars["STWBleed"].IntValue,
-            owner.Creature, this);
+            Owner.Creature, this);
 
         var bleedCount = target.Powers.OfType<STWBleed>()
             .FirstOrDefault()?.Amount ?? 0;
@@ -74,5 +74,5 @@ public class SLCleanUp2 : SpaceTimeWitchCards
         DynamicVars.Energy.UpgradeValueBy(1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/SLCleanUp.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/SLCleanUp.png";
 }

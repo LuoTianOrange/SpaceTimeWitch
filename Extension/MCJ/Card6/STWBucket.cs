@@ -39,7 +39,7 @@ public class STWBucket : SpaceTimeWitchCards
         if (owner?.Creature == null) return;
         
         var ba = DynamicVars["STWBucketP"].IntValue;
-        await PowerCmd.Apply<STWBucketP>(choiceContext, owner.Creature, ba, owner.Creature, this);
+        await PowerCmd.Apply<STWBucketP>(choiceContext, owner.Creature, ba, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
@@ -47,5 +47,5 @@ public class STWBucket : SpaceTimeWitchCards
         DynamicVars["STWBucketP"].UpgradeValueBy(1m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

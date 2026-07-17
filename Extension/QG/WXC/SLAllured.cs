@@ -1,4 +1,4 @@
-﻿using System.Linq;
+using System.Linq;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -29,7 +29,7 @@ public class SLAllured : ModPowerTemplate, IAttackHitHookListener
 
     public override decimal ModifyDamageAdditive(
         Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (dealer == Owner && props.IsPoweredAttack())
             return 2m;

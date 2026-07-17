@@ -49,5 +49,5 @@ public class STWGolemGreatbow : CombatSkillCard
         DynamicVars.Damage.UpgradeValueBy(4m);
     }
     
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

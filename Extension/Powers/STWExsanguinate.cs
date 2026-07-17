@@ -36,7 +36,7 @@ public class STWExsanguinate : ModPowerTemplate, IAttackHitHookListener
             {
                 await PowerCmd.Apply<STWBleed>(
                     context.ChoiceContext, result.Receiver,
-                    (int)Amount, Owner, context.CardSource);
+                    (int)Amount, context.Dealer, context.CardSource);
             }
         }
     }

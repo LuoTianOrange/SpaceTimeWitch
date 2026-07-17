@@ -51,13 +51,13 @@ public class SLTrimtheIngredients : SpaceTimeWitchCards
 
         // 造成 6 点伤害
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(play.Target!)
             .Execute(choiceContext);
 
         // 给予 2 层流血
         var bleedAmount = DynamicVars["STWBleed"].IntValue;
-        await PowerCmd.Apply<STWBleed>(choiceContext, play.Target!, bleedAmount, owner.Creature, this);
+        await PowerCmd.Apply<STWBleed>(choiceContext, play.Target!, bleedAmount, Owner.Creature, this);
 
         // 获得等同于目标流血层数的格挡
         var targetBleed = play.Target!.Powers.OfType<STWBleed>().FirstOrDefault();
@@ -74,5 +74,5 @@ public class SLTrimtheIngredients : SpaceTimeWitchCards
         DynamicVars["STWBleed"].UpgradeValueBy(1m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

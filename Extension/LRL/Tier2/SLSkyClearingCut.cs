@@ -61,21 +61,21 @@ public class SLSkyClearingCut : SpaceTimeWitchCards
                 await PowerCmd.Apply<STWBleedN>(
                     choiceContext, target,
                     DynamicVars["STWBleedN"].IntValue,
-                    owner.Creature, this);
+                    Owner.Creature, this);
             });
 
         // 造成 17 点伤害，给予 4 流血
         if (target.IsAlive)
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, play)
                 .Targeting(target)
                 .Execute(choiceContext);
 
             await PowerCmd.Apply<STWBleed>(
                 choiceContext, target,
                 DynamicVars["STWBleed"].IntValue,
-                owner.Creature, this);
+                Owner.Creature, this);
         }
     }
 
@@ -86,5 +86,5 @@ public class SLSkyClearingCut : SpaceTimeWitchCards
         DynamicVars["STWBleedN"].UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

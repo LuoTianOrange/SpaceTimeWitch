@@ -46,7 +46,7 @@ public class STWMinecart : SpaceTimeWitchCards
         // 对目标造成当前格挡一半的伤害
         decimal damage = owner.Creature.Block / 2m;
         if (damage > 0)
-            await DamageCmd.Attack(damage).FromCard(this).Targeting(play.Target).Execute(choiceContext);
+            await DamageCmd.Attack(damage).FromCard(this, play).Targeting(play.Target).Execute(choiceContext);
     }
 
     protected override void OnUpgrade()
@@ -54,5 +54,5 @@ public class STWMinecart : SpaceTimeWitchCards
         DynamicVars.Block.UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

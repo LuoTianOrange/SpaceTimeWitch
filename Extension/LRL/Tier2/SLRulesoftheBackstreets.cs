@@ -48,7 +48,7 @@ public class SLRulesoftheBackstreets : SpaceTimeWitchCards
         await PowerCmd.Apply<STWBleed>(
             choiceContext, target,
             DynamicVars["STWBleed"].IntValue,
-            owner.Creature, this);
+            Owner.Creature, this);
 
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.IntValue, owner);
     }
@@ -59,5 +59,5 @@ public class SLRulesoftheBackstreets : SpaceTimeWitchCards
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

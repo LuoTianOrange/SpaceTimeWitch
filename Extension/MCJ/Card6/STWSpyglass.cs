@@ -39,7 +39,7 @@ public class STWSpyglass : SpaceTimeWitchCards
         if (owner?.Creature == null) return;
         
         var ba = DynamicVars["STWSpyglassP"].IntValue;
-        await PowerCmd.Apply<STWSpyglassP>(choiceContext, owner.Creature, ba, owner.Creature, this);
+        await PowerCmd.Apply<STWSpyglassP>(choiceContext, owner.Creature, ba, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
@@ -47,5 +47,5 @@ public class STWSpyglass : SpaceTimeWitchCards
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

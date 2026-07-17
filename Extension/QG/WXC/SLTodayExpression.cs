@@ -60,7 +60,7 @@ public class SLTodayExpression : SpaceTimeWitchCards, IEGOCard
         if (block > 0)
         {
             await DamageCmd.Attack(block)
-                .FromCard(this)
+                .FromCard(this, play)
                 .Targeting(play.Target)
                 .Execute(choiceContext);
         }
@@ -71,5 +71,5 @@ public class SLTodayExpression : SpaceTimeWitchCards, IEGOCard
         DynamicVars.Block.UpgradeValueBy(10m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
 }

@@ -94,5 +94,5 @@ public class MirageCommand1 : SpaceTimeWitchCards
     {
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/MirageCommand.png";
+    public override string PortraitPath => "res://images/Extension/Cards/MirageCommand.png";
 }

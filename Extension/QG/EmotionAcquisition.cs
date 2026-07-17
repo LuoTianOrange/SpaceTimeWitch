@@ -77,7 +77,7 @@ public class QGEmotionAcquisition : ModPowerTemplate, IAttackHitHookListener
 
     public override decimal ModifyDamageAdditive(
         Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target == null || dealer == null || Owner == null) return 0m;
         if (!props.IsCardOrMonsterMove()) return 0m;

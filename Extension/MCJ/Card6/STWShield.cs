@@ -40,7 +40,7 @@ public class STWShield : SpaceTimeWitchCards
         if (owner?.Creature == null) return;
         
         var ba = DynamicVars["BufferPower"].IntValue;
-        await PowerCmd.Apply<BufferPower>(choiceContext, owner.Creature, ba, owner.Creature, this);
+        await PowerCmd.Apply<BufferPower>(choiceContext, owner.Creature, ba, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
@@ -48,5 +48,5 @@ public class STWShield : SpaceTimeWitchCards
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

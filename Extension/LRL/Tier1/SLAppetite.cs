@@ -66,5 +66,5 @@ public class SLAppetite : SpaceTimeWitchCards
         DynamicVars["STWExsanguinateO"].UpgradeValueBy(1m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

@@ -53,5 +53,5 @@ public class CSReplace : SpaceTimeWitchCards
         AddKeyword(STWKeywords.Binding.GetModKeywordCardKeyword());
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

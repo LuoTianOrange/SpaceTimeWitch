@@ -28,6 +28,6 @@ public class TTSP : ModPowerTemplate
 
         var a = Amount;
         await PowerCmd.Remove(this);
-        await PowerCmd.Apply<TSP>(choiceContext, Owner, a, Owner, null);
+        await PowerCmd.Apply<TSP>(choiceContext, Owner, a, null, null);
     }
 }

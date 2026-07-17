@@ -61,7 +61,7 @@ public class SLACriticalMoment : SpaceTimeWitchCards
             {
                 // 胜利：造成 25 伤害 + 6 流血（差值伤害由 IndividualHelper 自动打出）
                 await DamageCmd.Attack(cardPower)
-                    .FromCard(this)
+                    .FromCard(this, play)
                     .Targeting(target)
                     .Execute(choiceContext);
 
@@ -70,7 +70,7 @@ public class SLACriticalMoment : SpaceTimeWitchCards
                     await PowerCmd.Apply<STWBleed>(
                         choiceContext, target,
                         DynamicVars["STWBleed"].IntValue,
-                        owner.Creature, this);
+                        Owner.Creature, this);
                 }
             },
             onDefeat: async () =>
@@ -86,7 +86,7 @@ public class SLACriticalMoment : SpaceTimeWitchCards
                     await PowerCmd.Apply<STWBleed>(
                         choiceContext, target,
                         DynamicVars["STWBleed"].IntValue,
-                        owner.Creature, this);
+                        Owner.Creature, this);
                 }
             });
     }
@@ -98,5 +98,5 @@ public class SLACriticalMoment : SpaceTimeWitchCards
         DynamicVars["STWBleed"].UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

@@ -42,7 +42,7 @@ public class ChronoDisturbance : SpaceTimeWitchCards
         
         ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(play.Target!)
             .Execute(choiceContext);
         

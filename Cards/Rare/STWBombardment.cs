@@ -37,7 +37,7 @@ public class STWBombardment : SpaceTimeWitchCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         var owner = Owner;
-        if (owner?.Creature == null) return;
+        if (owner?.Creature == null || CombatState == null) return;
 
         // X = 当前时痕数
         var x = ChronoMark.GetAmount(owner.Creature);
@@ -73,7 +73,7 @@ public class STWBombardment : SpaceTimeWitchCards
             {
                 // 升级后：对所有敌人造成伤害
                 await DamageCmd.Attack(damagePerCard)
-                    .FromCard(this)
+                    .FromCard(this, play)
                     .TargetingAllOpponents(CombatState)
                     .Execute(choiceContext);
             }
@@ -86,7 +86,7 @@ public class STWBombardment : SpaceTimeWitchCards
 
                 var target = aliveEnemies[rng.NextInt() % aliveEnemies.Count];
                 await DamageCmd.Attack(damagePerCard)
-                    .FromCard(this)
+                    .FromCard(this, play)
                     .Targeting(target)
                     .Execute(choiceContext);
             }

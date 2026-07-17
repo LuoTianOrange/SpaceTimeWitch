@@ -65,7 +65,7 @@ public class SLSanguineDesire : SpaceTimeWitchCards, IEGOCard
         {
             // ① 造成一段攻击伤害
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, play)
                 .Targeting(target)
                 .Execute(choiceContext);
 
@@ -81,5 +81,5 @@ public class SLSanguineDesire : SpaceTimeWitchCards, IEGOCard
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
 }

@@ -39,7 +39,7 @@ public class STWTrident : SpaceTimeWitchCards
     {
         var a = DynamicVars.Cards.IntValue;
         ArgumentNullException.ThrowIfNull(play.Target);
-        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(a).FromCard(this)
+        await DamageCmd.Attack(DynamicVars.Damage.BaseValue).WithHitCount(a).FromCard(this, play)
             .Targeting(play.Target)
             .Execute(choiceContext);
     }
@@ -49,5 +49,5 @@ public class STWTrident : SpaceTimeWitchCards
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

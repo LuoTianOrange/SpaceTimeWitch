@@ -163,10 +163,10 @@ public class STWDiary : SpaceTimeWitchRelics
         var hasInfestedPrism = enemies.Any(e => e.Monster is InfestedPrism);
 
         if (hasLivingFog)
-            await PowerCmd.Apply<NoSmoggy>(null!, Owner.Creature, 1, Owner.Creature, null);
+            await PowerCmd.Apply<NoSmoggy>(null!, Owner.Creature, 1, null, null);
 
         if (hasInfestedPrism)
-            await PowerCmd.Apply<NoTainted>(null!, Owner.Creature, 1, Owner.Creature, null);
+            await PowerCmd.Apply<NoTainted>(null!, Owner.Creature, 1, null, null);
     }
 
     public override RelicAssetProfile AssetProfile => new(

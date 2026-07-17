@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -73,7 +73,7 @@ public class STWPhase : ModPowerTemplate
       // ═══════════════════════════════════════════
 
       public override decimal ModifyDamageMultiplicative(Creature? target, decimal amount,
-          ValueProp props, Creature? dealer, CardModel? cardSource)
+          ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
       {
           if (dealer == null || target == null)
               return 1m;

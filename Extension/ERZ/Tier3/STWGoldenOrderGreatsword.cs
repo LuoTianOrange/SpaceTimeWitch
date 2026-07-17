@@ -26,12 +26,12 @@ public class STWGoldenOrderGreatsword : CombatSkillCard
             {
                 if (isNative)
                 {
-                    await DamageCmd.Attack(baseValue).FromCard(card).Targeting(enemy).Execute(ctx);
+                    await DamageCmd.Attack(baseValue).FromCard(card, play).Targeting(enemy).Execute(ctx);
                 }
                 else
                 {
                     var val = CombatSkillExecutor.CalcEffective(card, baseValue, enemy, play);
-                    await CreatureCmd.Damage(ctx, enemy, val, ValueProp.Unpowered, applier, card);
+                    await CreatureCmd.Damage(ctx, enemy, val, ValueProp.Unpowered, card, play);
                 }
                 await card.ApplyPowers(enemy, ctx);
             }
@@ -70,5 +70,5 @@ public class STWGoldenOrderGreatsword : CombatSkillCard
         DynamicVars.Damage.UpgradeValueBy(2m);
     }
     
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

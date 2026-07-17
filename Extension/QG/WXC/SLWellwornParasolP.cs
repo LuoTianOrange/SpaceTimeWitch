@@ -40,6 +40,7 @@ public class SLWellwornParasolP : ModPowerTemplate, IAttackHitHookListener
             reflectDamage,
             ValueProp.Unpowered,
             Owner,
-            context.CardSource);
+            context.CardSource,
+            context.CardPlay);
     }
 }

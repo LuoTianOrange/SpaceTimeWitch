@@ -47,5 +47,5 @@ public class STWNetheriteTrapdoor : SpaceTimeWitchCards
         DynamicVars.Block.UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

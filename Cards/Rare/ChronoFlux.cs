@@ -46,7 +46,8 @@ public class ChronoFlux : SpaceTimeWitchCards, IImmediateReturn
             DynamicVars["HpLoss"].IntValue,
             DamageProps.cardHpLoss,
             owner.Creature,
-            this);
+            this,
+            play);
 
         await CardPileCmd.Draw(choiceContext, DynamicVars.Cards.BaseValue, Owner);
     }

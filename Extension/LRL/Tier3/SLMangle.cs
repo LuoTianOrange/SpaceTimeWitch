@@ -47,7 +47,7 @@ public class SLMangle : SpaceTimeWitchCards
         if (owner?.Creature == null || target == null) return;
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(target)
             .WithHitCount(DynamicVars.Cards.IntValue)
             .BeforeDamage(async () =>
@@ -57,7 +57,7 @@ public class SLMangle : SpaceTimeWitchCards
                     await PowerCmd.Apply<STWBleed>(
                         choiceContext, target,
                         DynamicVars["STWBleed"].IntValue,
-                        owner.Creature, this);
+                        Owner.Creature, this);
                 }
             })
             .Execute(choiceContext);
@@ -69,5 +69,5 @@ public class SLMangle : SpaceTimeWitchCards
         DynamicVars["STWBleed"].UpgradeValueBy(1m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

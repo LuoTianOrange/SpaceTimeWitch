@@ -50,7 +50,7 @@ public class BlisteringBlades1 : SpaceTimeWitchCards
 
         // 对目标敌人造成伤害
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(play.Target!)
             .Execute(choiceContext);
 
@@ -69,7 +69,7 @@ public class BlisteringBlades1 : SpaceTimeWitchCards
         {
             await CreatureCmd.Damage(choiceContext, target,
                 blade.DynamicVars.Damage.BaseValue, ValueProp.Unpowered,
-                owner.Creature, blade);
+                blade, null);
         }
     }
 
@@ -78,5 +78,5 @@ public class BlisteringBlades1 : SpaceTimeWitchCards
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/BlisteringBlades.png";
+    public override string PortraitPath => "res://images/Extension/Cards/BlisteringBlades.png";
 }

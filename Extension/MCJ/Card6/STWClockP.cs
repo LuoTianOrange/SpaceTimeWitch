@@ -29,7 +29,7 @@ public class STWClockP : ModPowerTemplate
 
         foreach (var enemy in Owner.CombatState.HittableEnemies)
         {
-            await CreatureCmd.Damage(choiceContext, enemy, stacks, ValueProp.Move | ValueProp.Unpowered, Owner, null);
+            await CreatureCmd.Damage(choiceContext, enemy, stacks, ValueProp.Move | ValueProp.Unpowered, null, null);
         }
     }
 }

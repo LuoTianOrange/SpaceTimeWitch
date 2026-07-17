@@ -70,7 +70,7 @@ public static class IndividualHelper
             ? Hook.ModifyBlock(combatState, playerCreature,
                 cardPower, clashProps, card, null, out _)
             : Hook.ModifyDamage(owner.RunState, combatState,
-                target, playerCreature, cardPower, clashProps, card,
+                target, playerCreature, cardPower, clashProps, card, null,
                 ModifyDamageHookType.All, CardPreviewMode.None, out _);
 
         var enemyPower = attackIntent.GetSingleDamage(
@@ -97,9 +97,9 @@ public static class IndividualHelper
         if (diff > 0)
         {
             if (victory)
-                await CreatureCmd.Damage(ctx, target, diff, ValueProp.Unpowered, playerCreature, card);
+                await CreatureCmd.Damage(ctx, target, diff, ValueProp.Unpowered, card, null);
             else
-                await CreatureCmd.Damage(ctx, playerCreature, diff, ValueProp.Unpowered, target, card);
+                await CreatureCmd.Damage(ctx, playerCreature, diff, ValueProp.Unpowered, card, null);
         }
 
         return true;

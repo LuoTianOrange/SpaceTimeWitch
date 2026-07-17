@@ -49,7 +49,7 @@ public class SummonedSwords1 : SpaceTimeWitchCards
         
         ArgumentNullException.ThrowIfNull(play.Target, "cardPlay.Target");
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(play.Target!)
             .Execute(choiceContext);
         
@@ -67,5 +67,5 @@ public class SummonedSwords1 : SpaceTimeWitchCards
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/SummonedSwords.png";
+    public override string PortraitPath => "res://images/Extension/Cards/SummonedSwords.png";
 }

@@ -57,7 +57,7 @@ public class SLShovingStab : SpaceTimeWitchCards
             choiceContext, target,
             DynamicVars.Damage.BaseValue,
             DynamicVars.Damage.Props,
-            Owner.Creature, this);
+            Owner.Creature, this, play);
         
         if (!target.IsAlive) return;
         
@@ -72,5 +72,5 @@ public class SLShovingStab : SpaceTimeWitchCards
         DynamicVars["STWBleed"].UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

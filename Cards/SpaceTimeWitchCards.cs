@@ -93,7 +93,7 @@ public abstract class SpaceTimeWitchCards(
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
     }
-    protected virtual string PortraitPath =>
+    public override string PortraitPath =>
         $"res://images/SpaceTimeWitch/Cards/{GetType().Name}.png";
 
     public override CardAssetProfile AssetProfile => new(
@@ -117,5 +117,4 @@ public abstract class SpaceTimeWitchCards(
     internal IEnumerable<DynamicVar> ExposedCanonicalVars => CanonicalVars;
 
     public override IEnumerable<CardKeyword> CanonicalKeywords => [];
-    protected override IEnumerable<string> RegisteredKeywordIds => [];
 }

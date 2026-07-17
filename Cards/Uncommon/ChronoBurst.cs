@@ -37,12 +37,12 @@ public class ChronoBurst : SpaceTimeWitchCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
         var owner = Owner;
-        if (owner?.Creature == null) return;
+        if (owner?.Creature == null || CombatState == null) return;
 
         ArgumentNullException.ThrowIfNull(cardPlay.Target);
 
         await using AttackContext context =
-            await AttackCommand.CreateContextAsync(CombatState, choiceContext, this);
+            await AttackCommand.CreateContextAsync(CombatState, choiceContext, cardPlay);
 
         var primaryTarget = cardPlay.Target;
         var otherEnemies = CombatState
@@ -66,11 +66,11 @@ public class ChronoBurst : SpaceTimeWitchCards
 
             foreach (var power in allPowers)
                 predictedDamage += power.ModifyDamageAdditive(
-                    primaryTarget, predictedDamage, ValueProp.Move, owner.Creature, this);
+                    primaryTarget, predictedDamage, ValueProp.Move, owner.Creature, this, cardPlay);
 
             foreach (var power in allPowers)
                 predictedDamage = Math.Floor(predictedDamage * power.ModifyDamageMultiplicative(
-                    primaryTarget, predictedDamage, ValueProp.Move, owner.Creature, this));
+                    primaryTarget, predictedDamage, ValueProp.Move, owner.Creature, this, cardPlay));
 
             halfDamage = Math.Floor(predictedDamage / 2m);
         }
@@ -80,7 +80,9 @@ public class ChronoBurst : SpaceTimeWitchCards
             cardPlay.Target,
             DynamicVars.Damage.BaseValue,
             ValueProp.Move,
-            this
+            owner.Creature,
+            this,
+            cardPlay
         )).ToList();
         context.AddHit(results);
 
@@ -92,7 +94,8 @@ public class ChronoBurst : SpaceTimeWitchCards
                 halfDamage,
                 ValueProp.Unpowered | ValueProp.Move,
                 owner.Creature,
-                this
+                this,
+                cardPlay
             ));
         }
     }

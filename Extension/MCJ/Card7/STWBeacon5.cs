@@ -44,7 +44,7 @@ public class STWBeacon5 : SpaceTimeWitchCards
         
         foreach (var ally in CombatState.Allies)
         {
-            await PowerCmd.Apply<STWBeaconP5>(choiceContext, ally, 1, owner.Creature, this);
+            await PowerCmd.Apply<STWBeaconP5>(choiceContext, ally, 1, Owner.Creature, this);
         }
     }
 
@@ -53,5 +53,5 @@ public class STWBeacon5 : SpaceTimeWitchCards
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/STWBeacon5.png";
+    public override string PortraitPath => "res://images/Extension/Cards/STWBeacon5.png";
 }

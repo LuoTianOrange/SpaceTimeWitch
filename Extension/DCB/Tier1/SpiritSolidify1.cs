@@ -76,5 +76,5 @@ public class SpiritSolidify1 : SpaceTimeWitchCards
         DynamicVars.Cards.UpgradeValueBy(1);
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/SpiritSolidify.png";
+    public override string PortraitPath => "res://images/Extension/Cards/SpiritSolidify.png";
 }

@@ -44,7 +44,7 @@ public class STWMace : SpaceTimeWitchCards
             choiceContext, play.Target!,
             DynamicVars.Damage.BaseValue,
             ValueProp.Move,
-            owner.Creature, this);
+            this, play);
     }
 
     protected override void OnUpgrade()
@@ -52,5 +52,5 @@ public class STWMace : SpaceTimeWitchCards
         DynamicVars.Damage.UpgradeValueBy(10m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

@@ -73,7 +73,7 @@ public static class SummationHelper
             ? Hook.ModifyBlock(combatState, playerCreature,
                 rawCardPower, clashProps, card, null, out _)
             : Hook.ModifyDamage(owner.RunState, combatState,
-                target, playerCreature, rawCardPower, clashProps, card,
+                target, playerCreature, rawCardPower, clashProps, card, null,
                 ModifyDamageHookType.All, CardPreviewMode.None, out _);
 
         var enemyPower = attackIntent.GetTotalDamage(
@@ -90,7 +90,7 @@ public static class SummationHelper
 
             var diff = cardPowerInt - enemyPowerInt;
             if (diff > 0)
-                await CreatureCmd.Damage(ctx, target, diff, ValueProp.Unpowered, playerCreature, card);
+                await CreatureCmd.Damage(ctx, target, diff, ValueProp.Unpowered, card, null);
         }
         else
         {

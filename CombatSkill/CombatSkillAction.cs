@@ -53,10 +53,10 @@ public static class CombatSkillExecutor
                     await ExecuteStrike(card, ctx, play, baseValue, isNative);
                     break;
                 case CombatSkillCoreAction.StrikeAll:
-                    await ExecuteStrikeAll(card, ctx, baseValue, isNative);
+                    await ExecuteStrikeAll(card, ctx, play, baseValue, isNative);
                     break;
                 case CombatSkillCoreAction.StrikeRandom:
-                    await ExecuteStrikeRandom(card, ctx, baseValue, isNative);
+                    await ExecuteStrikeRandom(card, ctx, play, baseValue, isNative);
                     break;
                 case CombatSkillCoreAction.Defend:
                     await ExecuteDefend(card, ctx, play, baseValue, isNative);
@@ -85,7 +85,7 @@ public static class CombatSkillExecutor
         {
             return Hook.ModifyDamage(
                 card.Owner.RunState, creature.CombatState, target, creature,
-                baseValue, ValueProp.Move, card,
+                baseValue, ValueProp.Move, card, null,
                 ModifyDamageHookType.All, CardPreviewMode.None,
                 out _);
         }
@@ -102,43 +102,43 @@ public static class CombatSkillExecutor
         if (target == null) return;
         var applier = card.Owner!.Creature!;
         if (isNative)
-            await DamageCmd.Attack(baseValue).FromCard(card).Targeting(target).Execute(ctx);
+            await DamageCmd.Attack(baseValue).FromCard(card, play).Targeting(target).Execute(ctx);
         else
         {
             var val = CalcEffective(card, baseValue, null, play);
-            await CreatureCmd.Damage(ctx, target, val, ValueProp.Unpowered, applier, card);
+            await CreatureCmd.Damage(ctx, target, val, ValueProp.Unpowered, card, play);
         }
         await card.ApplyPowers(target, ctx);
     }
 
-    private static async Task ExecuteStrikeAll(CombatSkillCard card, PlayerChoiceContext ctx, decimal baseValue, bool isNative)
+    private static async Task ExecuteStrikeAll(CombatSkillCard card, PlayerChoiceContext ctx, CardPlay play, decimal baseValue, bool isNative)
     {
         var applier = card.Owner!.Creature!;
         foreach (var enemy in card.CombatState.HittableEnemies)
         {
             if (isNative)
-                await DamageCmd.Attack(baseValue).FromCard(card).Targeting(enemy).Execute(ctx);
+                await DamageCmd.Attack(baseValue).FromCard(card, play).Targeting(enemy).Execute(ctx);
             else
             {
                 var val = CalcEffective(card, baseValue, null, null!);
-                await CreatureCmd.Damage(ctx, enemy, val, ValueProp.Unpowered, applier, card);
+                await CreatureCmd.Damage(ctx, enemy, val, ValueProp.Unpowered, card, play);
             }
             await card.ApplyPowers(enemy, ctx);
         }
     }
 
-    private static async Task ExecuteStrikeRandom(CombatSkillCard card, PlayerChoiceContext ctx, decimal baseValue, bool isNative)
+    private static async Task ExecuteStrikeRandom(CombatSkillCard card, PlayerChoiceContext ctx, CardPlay play, decimal baseValue, bool isNative)
     {
         var enemies = card.CombatState.HittableEnemies.ToList();
         if (enemies.Count == 0) return;
         var target = enemies[card.Owner!.RunState.Rng.CombatCardGeneration.NextInt() % enemies.Count];
         var applier = card.Owner!.Creature!;
         if (isNative)
-            await DamageCmd.Attack(baseValue).FromCard(card).Targeting(target).Execute(ctx);
+            await DamageCmd.Attack(baseValue).FromCard(card, play).Targeting(target).Execute(ctx);
         else
         {
             var val = CalcEffective(card, baseValue, null, null!);
-            await CreatureCmd.Damage(ctx, target, val, ValueProp.Unpowered, applier, card);
+            await CreatureCmd.Damage(ctx, target, val, ValueProp.Unpowered, card, play);
         }
         await card.ApplyPowers(target, ctx);
     }

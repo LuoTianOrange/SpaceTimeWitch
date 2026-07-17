@@ -45,8 +45,8 @@ public class PhaseShift : SpaceTimeWitchCards
         var target = play.Target;
         if (target == null) return;
 
-        await PowerCmd.Apply<STWPhase>(choiceContext, target, 1, owner.Creature, this);
-        await PowerCmd.Apply<STWPhase>(choiceContext, owner.Creature, 1, owner.Creature, this);
+        await PowerCmd.Apply<STWPhase>(choiceContext, target, 1, Owner.Creature, this);
+        await PowerCmd.Apply<STWPhase>(choiceContext, owner.Creature, 1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()

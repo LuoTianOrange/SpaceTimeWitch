@@ -62,7 +62,7 @@ public class SLRedEyes : SpaceTimeWitchCards, IEGOCard
 
         // 造成伤害
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(target)
             .Execute(choiceContext);
 
@@ -92,5 +92,5 @@ public class SLRedEyes : SpaceTimeWitchCards, IEGOCard
         DynamicVars["STWBleed"].UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
 }

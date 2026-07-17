@@ -45,7 +45,7 @@ public class SpiritForge1 : SpaceTimeWitchCards
         var owner = Owner;
         if (owner?.Creature == null) return;
         
-        await PowerCmd.Apply<SpiritForgeP1>(choiceContext, Owner.Creature,1, owner.Creature, this);
+        await PowerCmd.Apply<SpiritForgeP1>(choiceContext, Owner.Creature,1, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
@@ -53,5 +53,5 @@ public class SpiritForge1 : SpaceTimeWitchCards
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/SpiritForge.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/SpiritForge.png";
 }

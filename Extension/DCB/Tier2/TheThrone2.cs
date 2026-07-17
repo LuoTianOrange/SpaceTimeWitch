@@ -57,5 +57,5 @@ public class TheThrone2 : SpaceTimeWitchCards
         EnergyCost.UpgradeBy(-1);
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/TheThrone.png";
+    public override string PortraitPath => "res://images/Extension/Cards/TheThrone.png";
 }

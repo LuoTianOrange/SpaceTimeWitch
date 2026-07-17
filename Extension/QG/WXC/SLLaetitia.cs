@@ -70,13 +70,13 @@ public class SLLaetitia : SpaceTimeWitchCards, IEGOCard
                 onVictory: async (target) =>
                 {
                     await PowerCmd.Apply<SLLaetitiaP>(
-                        choiceContext, target, 1, owner.Creature, this);
+                        choiceContext, target, 1, Owner.Creature, this);
                 });
         }
 
         // ② 再对所有敌人造成伤害
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .TargetingAllOpponents(owner.Creature.CombatState)
             .Execute(choiceContext);
     }
@@ -86,5 +86,5 @@ public class SLLaetitia : SpaceTimeWitchCards, IEGOCard
         DynamicVars.Damage.UpgradeValueBy(5m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
 }

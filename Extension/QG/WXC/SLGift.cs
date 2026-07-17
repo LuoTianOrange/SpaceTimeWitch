@@ -27,6 +27,6 @@ public class SLGift : ModPowerTemplate, IAttackHitHookListener
         if (!context.DamageProps.IsPoweredAttack()) return;
 
         await PowerCmd.Apply<STWBleed>(
-            context.ChoiceContext, Owner, 4, Owner, context.CardSource);
+            context.ChoiceContext, Owner, 4, context.Dealer, context.CardSource);
     }
 }

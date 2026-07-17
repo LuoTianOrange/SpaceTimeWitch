@@ -56,7 +56,7 @@ public class STWCrossbow : SpaceTimeWitchCards
 
         // 造成伤害
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(play.Target)
             .Execute(choiceContext);
     }
@@ -66,5 +66,5 @@ public class STWCrossbow : SpaceTimeWitchCards
         DynamicVars.Damage.UpgradeValueBy(10m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

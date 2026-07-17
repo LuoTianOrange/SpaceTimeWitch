@@ -31,7 +31,7 @@ public class SLSocialDistancingP : ModPowerTemplate
 
     public override Task AfterPlayerTurnStart(PlayerChoiceContext choiceContext, Player player)
     {
-        PowerCmd.Apply<DexterityPower>(choiceContext, Owner, 1, Owner, null);
+        PowerCmd.Apply<DexterityPower>(choiceContext, Owner, 1, null, null);
         return Task.CompletedTask;
     }
 }

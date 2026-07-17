@@ -1,4 +1,4 @@
-﻿using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -49,7 +49,7 @@ public class STWBeaconP5 : ModPowerTemplate
     public override async Task AfterPlayerTurnStartLate(PlayerChoiceContext choiceContext, Player player)
     {
         await CardPileCmd.Draw(choiceContext, 1, player);
-        await PowerCmd.Apply<RegenPower>(choiceContext, Owner,1, Owner, null);
+        await PowerCmd.Apply<RegenPower>(choiceContext, Owner,1, null, null);
     }
     
     public override async Task BeforeSideTurnEndEarly(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
@@ -57,7 +57,7 @@ public class STWBeaconP5 : ModPowerTemplate
         await CreatureCmd.GainBlock(Owner, 5m, ValueProp.Unpowered, null);
     }
     
-    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource)
+    public override decimal ModifyDamageAdditive(Creature? target, decimal amount, ValueProp props, Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (Owner != dealer)
         {

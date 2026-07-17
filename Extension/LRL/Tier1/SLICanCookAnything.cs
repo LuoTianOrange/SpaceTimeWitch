@@ -76,7 +76,7 @@ public class SLICanCookAnything : SpaceTimeWitchCards
         if (target.IsAlive)
         {
             await DamageCmd.Attack(DynamicVars.CalculatedDamage)
-                .FromCard(this)
+                .FromCard(this, play)
                 .Targeting(target)
                 .Execute(choiceContext);
         }
@@ -88,5 +88,5 @@ public class SLICanCookAnything : SpaceTimeWitchCards
         DynamicVars.ExtraDamage.UpgradeValueBy(1m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

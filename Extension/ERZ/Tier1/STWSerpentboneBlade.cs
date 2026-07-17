@@ -60,5 +60,5 @@ public class STWSerpentboneBlade : CombatSkillCard
         DynamicVars["PoisonPower"].UpgradeValueBy(2m);
     }
     
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

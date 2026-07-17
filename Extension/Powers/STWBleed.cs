@@ -55,8 +55,8 @@ public class STWBleed : ModPowerTemplate, IAttackHitHookListener
             Owner,
             Amount,
             ValueProp.Unpowered,
-            dealer: null,
-            cardSource: null);
+            cardSource: null,
+            cardPlay: null);
 
         _attackedThisTurn = true;
 
@@ -105,7 +105,7 @@ public class STWBleed : ModPowerTemplate, IAttackHitHookListener
         await CreatureCmd.Damage(
             ctx, target, amount,
             ValueProp.Unblockable | ValueProp.Unpowered,
-            dealer, cardSource);
+            cardSource, null);
 
         if (target.IsAlive && bleed.Amount > 0)
             await bleed.ReduceOrRemove();

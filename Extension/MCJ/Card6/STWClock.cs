@@ -39,7 +39,7 @@ public class STWClock : SpaceTimeWitchCards
         if (owner?.Creature == null) return;
         
         var ba = DynamicVars["STWClockP"].IntValue;
-        await PowerCmd.Apply<STWClockP>(choiceContext, owner.Creature, ba, owner.Creature, this);
+        await PowerCmd.Apply<STWClockP>(choiceContext, owner.Creature, ba, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
@@ -47,5 +47,5 @@ public class STWClock : SpaceTimeWitchCards
         DynamicVars["STWClockP"].UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

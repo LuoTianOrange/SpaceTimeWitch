@@ -47,5 +47,5 @@ public class STWIronDoor : SpaceTimeWitchCards
         DynamicVars.Block.UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

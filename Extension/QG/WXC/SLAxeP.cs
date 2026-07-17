@@ -31,7 +31,7 @@ public class SLAxeP : ModPowerTemplate, IAttackHitHookListener
         foreach (var target in context.Targets)
         {
             await PowerCmd.Apply<STWBleed>(
-                context.ChoiceContext, target, 2, Owner, context.CardSource);
+                context.ChoiceContext, target, 2, context.Dealer, context.CardSource);
         }
 
         // ② 根据格挡情况给自身施加流血

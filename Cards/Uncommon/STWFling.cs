@@ -37,11 +37,12 @@ public class STWFling : SpaceTimeWitchCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         var owner = Owner;
-        if (owner?.Creature == null) return;
+        var target = play.Target;
+        if (owner?.Creature == null || target == null) return;
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
-            .Targeting(play.Target)
+            .FromCard(this, play)
+            .Targeting(target)
             .Execute(choiceContext);
 
         var attackCards = PersonalSpaceCmd.GetCards(owner)
@@ -52,11 +53,11 @@ public class STWFling : SpaceTimeWitchCards
         if (attackCards.Count == 0) return;
 
         var chosen = owner.RunState.Rng.CombatCardGeneration.NextItem(attackCards);
+        if (chosen == null) return;
 
         await CardPileCmd.Add(chosen, PileType.Draw);
 
         // 检查目标是否被 STWFling 自身伤害击杀，若是则随机另选目标
-        var target = play.Target;
         if (target.IsDead)
         {
             var aliveEnemies = CombatState.HittableEnemies

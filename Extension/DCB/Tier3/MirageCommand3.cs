@@ -79,7 +79,7 @@ public class MirageCommand3 : SpaceTimeWitchCards
                     if (!enemy.IsDead)
                         await CreatureCmd.Damage(choiceContext, enemy,
                             blade.DynamicVars.Damage.BaseValue, ValueProp.Unpowered,
-                            owner.Creature, blade);
+                            blade, null);
                 }
             }
             else
@@ -100,5 +100,5 @@ public class MirageCommand3 : SpaceTimeWitchCards
     {
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/MirageCommand.png";
+    public override string PortraitPath => "res://images/Extension/Cards/MirageCommand.png";
 }

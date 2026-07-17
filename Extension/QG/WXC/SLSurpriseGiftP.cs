@@ -38,6 +38,6 @@ public class SLSurpriseGiftP : ModPowerTemplate, IAttackHitHookListener
         if (target == null) return;
 
         await PowerCmd.Apply<SLGift>(
-            context.ChoiceContext, target, 1, Owner, context.CardSource);
+            context.ChoiceContext, target, 1, context.Dealer, context.CardSource);
     }
 }

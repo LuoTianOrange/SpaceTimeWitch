@@ -75,17 +75,17 @@ public class SLBlackSwan : SpaceTimeWitchCards, IEGOCard
                     await PowerCmd.Apply<TSP>(
                         choiceContext, target,
                         -DynamicVars["TSP"].IntValue,
-                        owner.Creature, this);
+                        Owner.Creature, this);
                     await PowerCmd.Apply<TTSP>(
                         choiceContext, target,
                         -DynamicVars["TTSP"].IntValue,
-                        owner.Creature, this);
+                        Owner.Creature, this);
                 });
         }
 
         // ② 群体伤害
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .TargetingAllOpponents(owner.Creature.CombatState)
             .Execute(choiceContext);
     }
@@ -97,5 +97,5 @@ public class SLBlackSwan : SpaceTimeWitchCards, IEGOCard
         DynamicVars["TTSP"].UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/EGO/{GetType().Name}.png";
 }

@@ -8,6 +8,8 @@ using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.ValueProps;
 using STS2RitsuLib.Interop.AutoRegistration;
 using STS2RitsuLib.Scaffolding.Content;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
+using MegaCrit.Sts2.Core.Entities.Cards;
 
 namespace SpaceTimeWitch.Extension.Powers;
 
@@ -38,7 +40,7 @@ public class STWStaggered : ModPowerTemplate, IAttackHitHookListener
     /// <summary>伤害 ×1.5</summary>
     public override decimal ModifyDamageMultiplicative(
         Creature? target, decimal amount, ValueProp props,
-        Creature? dealer, CardModel? cardSource)
+        Creature? dealer, CardModel? cardSource, CardPlay? cardPlay)
     {
         if (target != Owner) return 1m;
         if (!props.IsPoweredAttack()) return 1m;

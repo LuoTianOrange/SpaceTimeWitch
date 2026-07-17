@@ -34,8 +34,7 @@ public class STWErupt : ModPowerTemplate, ISecondaryResourceHookListener
             CombatState.HittableEnemies,
             totalDamage,
             ValueProp.Unpowered,
-            Owner,
-            null
+            Owner
         );
     }
 }

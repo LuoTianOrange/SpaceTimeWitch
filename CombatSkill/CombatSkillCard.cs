@@ -24,9 +24,7 @@ public abstract class CombatSkillCard : SpaceTimeWitchCards
         STWKeywords.CombatSkill.GetModKeywordCardKeyword()
     ];
 
-    protected override IEnumerable<string> RegisteredKeywordIds => [STWKeywords.CombatSkill];
-
-    internal IEnumerable<DynamicVar> ExposedCanonicalVars => CanonicalVars;
+    internal new IEnumerable<DynamicVar> ExposedCanonicalVars => CanonicalVars;
 
     /// <summary>施加副值能力。executor 传入 action 决定的目标，子卡按需覆写。</summary>
     public virtual async Task ApplyPowers(Creature target, PlayerChoiceContext ctx) { }

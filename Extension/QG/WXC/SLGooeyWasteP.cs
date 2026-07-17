@@ -28,9 +28,9 @@ public class SLGooeyWasteP : ModPowerTemplate
         var enemies = CombatState.HittableEnemies.ToList();
         if (enemies.Count == 0) return;
 
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, enemies, 2, Owner, null);
-        await PowerCmd.Apply<WeakPower>(choiceContext, enemies, 2, Owner, null);
-        await PowerCmd.Apply<FrailPower>(choiceContext, enemies, 2, Owner, null);
-        await PowerCmd.Apply<STWBleed>(choiceContext, enemies, 2, Owner, null);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, enemies, 2, null, null);
+        await PowerCmd.Apply<WeakPower>(choiceContext, enemies, 2, null, null);
+        await PowerCmd.Apply<FrailPower>(choiceContext, enemies, 2, null, null);
+        await PowerCmd.Apply<STWBleed>(choiceContext, enemies, 2, null, null);
     }
 }

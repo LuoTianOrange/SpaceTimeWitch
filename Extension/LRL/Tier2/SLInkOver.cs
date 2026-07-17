@@ -74,7 +74,7 @@ public class SLInkOver : SpaceTimeWitchCards
 
         // 造成伤害（20 + 其他手牌数 × 2）
         await DamageCmd.Attack(DynamicVars.CalculatedDamage)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(target)
             .Execute(choiceContext);
 
@@ -83,7 +83,7 @@ public class SLInkOver : SpaceTimeWitchCards
         var bleedAmount = DynamicVars["BleedBase"].IntValue
             + DynamicVars["BleedExtra"].IntValue * otherCards;
         await PowerCmd.Apply<STWBleed>(
-            choiceContext, target, bleedAmount, owner.Creature, this);
+            choiceContext, target, bleedAmount, Owner.Creature, this);
     }
 
     protected override void OnUpgrade()
@@ -93,5 +93,5 @@ public class SLInkOver : SpaceTimeWitchCards
         DynamicVars["BleedBase"].UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

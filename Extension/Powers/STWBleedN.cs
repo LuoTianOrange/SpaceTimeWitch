@@ -34,6 +34,6 @@ public class STWBleedN : ModPowerTemplate
         await PowerCmd.Remove(this);
         await PowerCmd.Apply<STWBleed>(
             new ThrowingPlayerChoiceContext(), Owner,
-            bleedAmount, Owner, null);
+            bleedAmount, null, null);
     }
 }

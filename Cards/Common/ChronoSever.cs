@@ -46,7 +46,7 @@ public class ChronoSever : SpaceTimeWitchCards
         var target = play.Target!;
 
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .Targeting(target)
             .Execute(choiceContext);
 

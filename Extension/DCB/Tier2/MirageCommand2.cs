@@ -88,5 +88,5 @@ public class MirageCommand2 : SpaceTimeWitchCards
         AddKeyword(CardKeyword.Retain);
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/MirageCommand.png";
+    public override string PortraitPath => "res://images/Extension/Cards/MirageCommand.png";
 }

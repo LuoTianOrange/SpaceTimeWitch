@@ -73,5 +73,5 @@ public class SpiritforgeEdge3 : SpaceTimeWitchCards
     {
     }
 
-    protected override string PortraitPath => "res://images/Extension/Cards/SpiritforgeEdge.png";
+    public override string PortraitPath => "res://images/Extension/Cards/SpiritforgeEdge.png";
 }

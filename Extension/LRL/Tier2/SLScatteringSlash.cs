@@ -50,7 +50,7 @@ public class SLScatteringSlash : SpaceTimeWitchCards
 
         // 对所有敌人造成 15 点伤害（无条件）
         await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-            .FromCard(this)
+            .FromCard(this, play)
             .TargetingAllOpponents(CombatState)
             .Execute(choiceContext);
 
@@ -76,5 +76,5 @@ public class SLScatteringSlash : SpaceTimeWitchCards
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

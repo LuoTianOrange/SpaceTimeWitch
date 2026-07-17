@@ -31,8 +31,8 @@ public class SLLookoftheDayP : ModPowerTemplate
         var dexAmount = rng.NextInt(5) - 1;
 
         await PowerCmd.Apply<TSP>(choiceContext, Owner, strAmount,
-            Owner, null);
+            null, null);
         await PowerCmd.Apply<TDP>(choiceContext, Owner, dexAmount,
-            Owner, null);
+            null, null);
     }
 }

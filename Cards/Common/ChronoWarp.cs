@@ -42,10 +42,10 @@ public class ChronoWarp : SpaceTimeWitchCards
         if (owner?.Creature == null) return;
         
         var vA = DynamicVars["VulnerablePower"].IntValue;
-        await PowerCmd.Apply<VulnerablePower>(choiceContext, play.Target, vA, owner.Creature, this);
+        await PowerCmd.Apply<VulnerablePower>(choiceContext, play.Target, vA, Owner.Creature, this);
 
         var sA = DynamicVars["STWStrengthless"].IntValue;
-        await PowerCmd.Apply<STWStrengthless>(choiceContext, play.Target, sA, owner.Creature, this);
+        await PowerCmd.Apply<STWStrengthless>(choiceContext, play.Target, sA, Owner.Creature, this);
         
     }
 

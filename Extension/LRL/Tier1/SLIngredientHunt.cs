@@ -60,14 +60,14 @@ public class SLIngredientHunt : SpaceTimeWitchCards
                 await PowerCmd.Apply<STWBleed>(
                     choiceContext, target,
                     DynamicVars["STWBleed"].IntValue,
-                    owner.Creature, this);
+                    Owner.Creature, this);
             });
 
         // 造成 16 点伤害
         if (target.IsAlive)
         {
             await DamageCmd.Attack(DynamicVars.Damage.BaseValue)
-                .FromCard(this)
+                .FromCard(this, play)
                 .Targeting(target)
                 .Execute(choiceContext);
         }
@@ -79,5 +79,5 @@ public class SLIngredientHunt : SpaceTimeWitchCards
         DynamicVars["STWBleed"].UpgradeValueBy(2m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

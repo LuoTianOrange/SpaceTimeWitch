@@ -94,9 +94,9 @@ public record TagRelicData(
     string Group,
     int Tier,
     string Class = "",
-    IReadOnlyList<Type> NextTierTypes = null,
+    IReadOnlyList<Type>? NextTierTypes = null,
     double Weight = 1.0,
-    IReadOnlyDictionary<Type, double> NextTierWeights = null
+    IReadOnlyDictionary<Type, double>? NextTierWeights = null
 );
 
 /// <summary>

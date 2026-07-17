@@ -76,7 +76,7 @@ public class SLFriendP : ModPowerTemplate
             // 失去 6 生命
             await CreatureCmd.Damage(
                 ctx, enemy, 6, ValueProp.Unblockable | ValueProp.Unpowered,
-                Owner, cardPlay.Card);
+                Owner, cardPlay.Card, cardPlay);
             // 失去 3 力量
             await PowerCmd.Apply<TSP>(ctx, enemy, -3, Owner, cardPlay.Card);
         }
@@ -96,7 +96,7 @@ public class SLFriendP : ModPowerTemplate
         {
             if (p.Creature != null && p.Creature.IsAlive)
                 await PowerCmd.Apply<STWBleed>(
-                    choiceContext, p.Creature, 2, Owner, null);
+                    choiceContext, p.Creature, 2, null, null);
         }
     }
 }

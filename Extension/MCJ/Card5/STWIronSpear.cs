@@ -44,7 +44,7 @@ public class STWIronSpear : SpaceTimeWitchCards
             choiceContext, play.Target!,
             DynamicVars.Damage.BaseValue,
             ValueProp.Unblockable,
-            owner.Creature, this);
+            this, play);
     }
 
     protected override void OnUpgrade()
@@ -52,5 +52,5 @@ public class STWIronSpear : SpaceTimeWitchCards
         DynamicVars.Damage.UpgradeValueBy(3m);
     }
 
-    protected override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
+    public override string PortraitPath => $"res://images/Extension/Cards/{GetType().Name}.png";
 }

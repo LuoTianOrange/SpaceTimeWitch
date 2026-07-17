@@ -41,22 +41,23 @@ public class ChronoCage : SpaceTimeWitchCards
     protected override async Task OnPlay(PlayerChoiceContext choiceContext, CardPlay play)
     {
         var owner = Owner;
-        if (owner?.Creature == null) return;
-        
+        var target = play.Target;
+        if (owner?.Creature == null || target == null || CombatState == null) return;
+
         var wAmount = DynamicVars["WeakPower"].IntValue;
-        await PowerCmd.Apply<WeakPower>(choiceContext, play.Target, wAmount,owner.Creature,this);
+        await PowerCmd.Apply<WeakPower>(choiceContext, target, wAmount, owner.Creature, this);
         var sAmount = DynamicVars["ShrinkPower"].IntValue;
-        await PowerCmd.Apply<ShrinkPower>(choiceContext, play.Target, sAmount,owner.Creature,this);
-        
+        await PowerCmd.Apply<ShrinkPower>(choiceContext, target, sAmount, owner.Creature, this);
+
         var otherEnemies = CombatState
-            .GetTeammatesOf(play.Target)
-            .Except(new[] { play.Target })
+            .GetTeammatesOf(target)
+            .Except(new[] { target })
             .Where(e => e.IsHittable)
             .ToList();
         
         var damageTargets = otherEnemies.Count != 0
             ? (IReadOnlyList<Creature>)otherEnemies
-            : new[] { play.Target };
+            : new[] { target };
         
         var hitCount = DynamicVars.Cards.IntValue;
         for (var i = 0; i < hitCount; i++)
@@ -64,7 +65,7 @@ public class ChronoCage : SpaceTimeWitchCards
             await CreatureCmd.Damage(choiceContext, damageTargets,
                 DynamicVars.Damage.BaseValue,
                 ValueProp.Unpowered | ValueProp.Move,
-                Owner.Creature, this);
+                owner.Creature, this, play);
         }
     }
 

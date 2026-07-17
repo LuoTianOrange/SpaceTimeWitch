@@ -29,7 +29,7 @@ public class SLGlitterP : ModPowerTemplate
         {
             if (rng.NextInt(2) == 0)
             {
-                await PowerCmd.Apply<SLAllured>(choiceContext, enemy, 1, Owner, null);
+                await PowerCmd.Apply<SLAllured>(choiceContext, enemy, 1, null, null);
             }
         }
     }

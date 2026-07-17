@@ -14,6 +14,7 @@ public static class ChronoMark
     public static int GetAmount(Creature creature)
     {
         ArgumentNullException.ThrowIfNull(creature);
+        ArgumentNullException.ThrowIfNull(creature.Player);
         return SecondaryResourceCmd.Get(creature.Player, ModChronoResources.Id);
     }
 
@@ -28,6 +29,7 @@ public static class ChronoMark
     public static async Task Gain(Creature creature, decimal amount, CardModel? source = null)
     {
         ArgumentNullException.ThrowIfNull(creature);
+        ArgumentNullException.ThrowIfNull(creature.Player);
         if (amount <= 0m) return;
         await SecondaryResourceCmd.Gain(creature.Player, ModChronoResources.Id, (int)amount);
     }
@@ -38,6 +40,7 @@ public static class ChronoMark
     public static async Task<bool> Consume(Creature creature, decimal amount, CardModel? source = null)
     {
         ArgumentNullException.ThrowIfNull(creature);
+        ArgumentNullException.ThrowIfNull(creature.Player);
         if (amount <= 0m) return true;
         return await SecondaryResourceCmd.Spend(creature.Player, ModChronoResources.Id, (int)amount);
     }
@@ -47,6 +50,8 @@ public static class ChronoMark
     /// </summary>
     public static async Task SpendStarCost(Creature creature, int starCost, CardModel? source = null)
     {
+        ArgumentNullException.ThrowIfNull(creature);
+        ArgumentNullException.ThrowIfNull(creature.Player);
         if (starCost <= 0) return;
         await SecondaryResourceCmd.Spend(creature.Player, ModChronoResources.Id, starCost);
     }
